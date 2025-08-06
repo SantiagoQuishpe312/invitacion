@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Invitación Defensa de Tesis - Santiago Quishpe</title>
+  <style>
+    :root {
+      --verde-espe: #006837;
+      --dorado-espe: #C6A700;
+      --gris-suave: #f1f2f6;
+      --fondo-elegante: #121212;
+      --texto-claro: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--fondo-elegante);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .envelope {
+      width: 90vw;
+      max-width: 750px;
+      height: 90vh;
+      max-height: 650px;
+      perspective: 1000px;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      background: white;
+      border: 5px solid var(--verde-espe);
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(255, 255, 255, 0.1);
+      transform-style: preserve-3d;
+      transition: transform 1s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card.opened {
+      transform: rotateY(180deg);
+    }
+
+    .front, .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+          background: linear-gradient(to right, #1e1e1e, #2b2b2b);
+      color: var(--texto-claro);
+    }
+
+    .front {
+  
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .front img.logo {
+      width: 400px;
+      margin-bottom: 20px;
+    }
+
+    .front h1 {
+      font-size: 34px;
+      color: var(--dorado-espe);
+    }
+
+    .front p {
+      font-size: 20px;
+      font-style: italic;
+      margin-top: 12px;
+    }
+
+    .back {
+      background-color: #f9f9f9;
+      transform: rotateY(180deg);
+      padding: 30px;
+      text-align: center;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .back .content {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 20px;
+    background: linear-gradient(to right, #1e1e1e, #4d4c4c);
+      color: var(--texto-claro);      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .back img.logo {
+      width: 300px;
+      margin: 0 auto 20px auto;
+    }
+
+    .back .content p {
+      font-size: 18px;
+      margin: 14px 0;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: var(--verde-espe);
+    }
+
+    h1 {
+      font-size: 24px;
+      color: var(--dorado-espe);
+      margin-top: 25px;
+    }
+
+    .btn-confirmar {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: var(--dorado-espe);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    .btn-confirmar:hover {
+      background-color: #b09400;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .footer span {
+      display: block;
+      font-weight: bold;
+      color: #333;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .envelope {
+        width: 95vw;
+        height: 95vh;
+      }
+
+      .front h1 {
+        font-size: 26px;
+      }
+
+      .back .content p {
+        font-size: 16px;
+      }
+
+      .front img.logo, .back img.logo {
+        width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="envelope" onclick="this.querySelector('.card').classList.toggle('opened')">
+  <div class="card">
+
+    <!-- Frente de la tarjeta -->
+    <div class="front">
+      <img class="logo" src="https://www.espe.edu.ec/wp-content/uploads/2023/03/espe.png" alt="Logo ESPE" />
+      <h1>¡Estás Invitado!</h1>
+      <p>Haz clic para abrir la invitación 🎓</p>
+    </div>
+
+    <!-- Parte trasera de la tarjeta -->
+    <div class="back">
+      <img class="logo" src="https://www.espe.edu.ec/wp-content/uploads/2023/03/espe.png" alt="Logo ESPE" />
+      <div class="content">
+        <p>Con mucho entusiasmo, te invito cordialmente a mi <span class="highlight">defensa de tesis de grado</span>, como parte de la culminación de mis estudios en la carrera de <span class="highlight">Ingeniería en Software</span>.</p>
+
+        <p><span class="highlight">📅 Fecha:</span> Jueves, 07 de agosto de 2025</p>
+        <p><span class="highlight">🕒 Hora:</span> 13:00</p>
+        <p><span class="highlight">📍 Lugar:</span> Universidad de las Fuerzas Armadas ESPE – Auditorio</p>
+
+        <h1>¡Gracias por tu presencia!</h1>
+        <img src="https://png.pngtree.com/png-vector/20220913/ourmid/pngtree-mortarboard-vector-png-image_6173237.png" alt="Birrete de graduación" style="width: 100px; margin: 20px auto; display: block;" />
+
+      </div>
+
+      <div class="footer">
+        Universidad de las Fuerzas Armadas - ESPE
+        <span>"SOLO VENCIÉNDOTE, VENCERÁS"</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
